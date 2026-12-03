@@ -7,14 +7,14 @@ export const WHATSAPP_URL = 'https://wa.me/message/C6Y3QMQRJ55UL1';
 export const WHATSAPP_PHONE = '5592986335993';
 
 export const BRAND_LOGOS = [
-  { name: 'Suvinil', src: './public/assets/logos/logo-suvinil.png', sizeClass: 'logo--rect' },
-  { name: 'Glasu!', src: './public/assets/logos/logo-glasu.png', sizeClass: 'logo--wordmark' },
-  { name: 'Coral', src: './public/assets/logos/logo-coral.png', sizeClass: 'logo--tall' },
-  { name: 'Iquine', src: './public/assets/logos/logo-iquine.png', sizeClass: 'logo--badge' },
-  { name: 'NS Brazil', src: './public/assets/logos/logo-nsbrazil.png', sizeClass: 'logo--medium' },
-  { name: 'Sherwin-Williams Automotive Finishes', src: './public/assets/logos/logo-sherwin-williams.png', sizeClass: 'logo--wide' },
-  { name: 'Wanda', src: './public/assets/logos/logo-wanda.png', sizeClass: 'logo--badge' },
-  { name: 'Anjo Tintas', src: './public/assets/logos/logo-anjo.png', sizeClass: 'logo--medium' },
+  { name: 'Suvinil', src: './assets/logos/logo-suvinil.png', sizeClass: 'logo--rect' },
+  { name: 'Glasu!', src: './assets/logos/logo-glasu.png', sizeClass: 'logo--wordmark' },
+  { name: 'Coral', src: './assets/logos/logo-coral.png', sizeClass: 'logo--tall' },
+  { name: 'Iquine', src: './assets/logos/logo-iquine.png', sizeClass: 'logo--badge' },
+  { name: 'NS Brazil', src: './assets/logos/logo-nsbrazil.png', sizeClass: 'logo--medium' },
+  { name: 'Sherwin-Williams Automotive Finishes', src: './assets/logos/logo-sherwin-williams.png', sizeClass: 'logo--wide' },
+  { name: 'Wanda', src: './assets/logos/logo-wanda.png', sizeClass: 'logo--badge' },
+  { name: 'Anjo Tintas', src: './assets/logos/logo-anjo.png', sizeClass: 'logo--medium' },
 ];
 
 export const HERO_SLIDES = [
@@ -109,7 +109,7 @@ export const ALL_PRODUCTS = [
       { label: '18 L', price: 399.9 },
     ],
     tag: 'Mais vendido',
-    image: './public/assets/cards/suvinil-rende-cobre.jpg',
+    image: './assets/cards/suvinil-rende-cobre.jpg',
     about:
       'Tinta acrílica standard com acabamento fosco que disfarça pequenas imperfeições da parede. Ideal para ambientes internos e externos com ótima resistência à limpeza.',
     yieldInfo:
@@ -135,7 +135,7 @@ export const ALL_PRODUCTS = [
       { label: '18 L', price: 229.9 },
     ],
     tag: 'Destaque Natal',
-    image: './public/assets/cards/glasu-muda-facil.jpg',
+    image: './assets/cards/glasu-muda-facil.jpg',
     about:
       'Qualidade aprovada Suvinil para renovar ambientes internos com praticidade, menos respingos, sem cheiro após 3 horas e maior proteção contra mofo.',
     yieldInfo:
@@ -161,7 +161,7 @@ export const ALL_PRODUCTS = [
       { label: '18 L', price: 389.9 },
     ],
     tag: 'Tinta concentrada',
-    image: './public/assets/cards/coral-rende-muito.jpg',
+    image: './assets/cards/coral-rende-muito.jpg',
     about:
       'Tinta acrílica concentrada standard para exteriores e interiores. Permite maior diluição em água entregando o rendimento e a cobertura que você já confia.',
     yieldInfo:
@@ -187,7 +187,7 @@ export const ALL_PRODUCTS = [
       { label: '3,6 L', price: 114.9 },
     ],
     tag: 'Alto rendimento',
-    image: './public/assets/cards/glasu-maxima-eficiencia.jpg',
+    image: './assets/cards/glasu-maxima-eficiencia.jpg',
     about:
       'Acrílico fosco standard indicado para interior e exterior. Fórmula de alta eficiência que cobre muito e protege a parede contra mofo e algas no clima úmido de Manaus.',
     yieldInfo:
@@ -213,7 +213,7 @@ export const ALL_PRODUCTS = [
       { label: '3,6 L', price: 139.9 },
     ],
     tag: 'Fácil limpeza',
-    image: './public/assets/cards/glasu-brilho-pratico.jpg',
+    image: './assets/cards/glasu-brilho-pratico.jpg',
     about:
       'Tinta acrílica semibrilho standard para áreas internas e externas. Facilita a remoção de sujeiras do dia a dia e entrega excelente resistência a sol e chuva.',
     yieldInfo:
@@ -236,7 +236,7 @@ export const ALL_PRODUCTS = [
     price: 199.9,
     presentations: [{ label: '18 L', price: 199.9 }],
     tag: 'Pronta pra usar',
-    image: './public/assets/cards/glasu-pintura-essencial.jpg',
+    image: './assets/cards/glasu-pintura-essencial.jpg',
     about:
       'Acrílico fosco econômico para ambientes internos com excelente custo-benefício, baixo odor e praticidade — já vem pronta para aplicar.',
     yieldInfo:
@@ -259,7 +259,7 @@ export const ALL_PRODUCTS = [
     price: 389.9,
     presentations: [{ label: '20 kg / 22 kg', price: 389.9 }],
     tag: 'Efeito mármore',
-    image: './public/assets/cards/iquine-decoratto-marmore.jpg',
+    image: './assets/cards/iquine-decoratto-marmore.jpg',
     about:
       'Massa para efeitos decorativos marmorizados em interiores. Nova fórmula com brilho mais intenso, fácil aplicação e acabamento sofisticado de alto padrão.',
     yieldInfo:
@@ -282,7 +282,7 @@ export const ALL_PRODUCTS = [
     price: 54.9,
     presentations: [{ label: 'Kit 900 ml (750ml + 150ml)', price: 54.9 }],
     tag: 'Alto brilho PU',
-    image: './public/assets/cards/lazzudur-verniz-6100.jpg',
+    image: './assets/cards/lazzudur-verniz-6100.jpg',
     about:
       'Verniz poliuretano bi-componente de alto brilho da Sherwin-Williams Automotive Finishes, acompanhado do Endurecedor 610 para máxima resistência química e profundidade de brilho.',
     yieldInfo:
@@ -305,7 +305,7 @@ export const ALL_PRODUCTS = [
     price: 44.9,
     presentations: [{ label: '900 g', price: 44.9 }],
     tag: 'Fácil lixamento',
-    image: './public/assets/cards/anjo-octano-fx.jpg',
+    image: './assets/cards/anjo-octano-fx.jpg',
     about:
       'Massa poliéster automotiva de alta performance para correção de imperfeições em superfícies metálicas e peças automotivas, com excelente aderência e lixamento leve.',
     yieldInfo:

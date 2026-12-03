@@ -16,7 +16,7 @@ Site institucional e catálogo interativo da **Império das Tintas** (Rua Formos
 ## Rodar localmente
 
 ```bash
-node server.mjs
+node tools/dev-server.mjs
 ```
 
 Acesse `http://localhost:4173`.
