@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Império das Tintas — Manaus | Latas, Galões e Cores Sob Medida</title>
+  <meta
+    name="description"
+    content="Império das Tintas em Manaus: Suvinil, Glasu!, Coral, Iquine e linha automotiva à pronta entrega. Máquina pigmentadora na hora e suporte técnico garantido."
+  />
+
+  <!-- Google Fonts: Cormorant Garamond (editorial serif logo + italic accent) + Plus Jakarta Sans (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Backdrop for Mega Menu -->
+  <div class="megamenu-backdrop" id="megaMenuBackdrop" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       HEADER / NAVBAR
+       - Initial (top): Transparent & wide over Hero video
+       - On Scroll OR clicking "Produtos": Joins into floating glass pill
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-shell" id="headerShell">
+      <!-- Left: Official Transparent Brand Logo -->
+      <a href="#hero" class="brand-logo" aria-label="Império das Tintas - Início">
+        <img
+          src="./public/assets/logo-imperio-full.png"
+          alt="Império das Tintas"
+          class="brand-logo__img brand-logo__img--hero"
+        />
+        <img
+          src="./public/assets/logo-imperio-glass.png"
+          alt="Império das Tintas"
+          class="brand-logo__img brand-logo__img--glass"
+          aria-hidden="true"
+        />
+      </a>
+
+      <!-- Center: Main Navigation Menu -->
+      <nav class="header-nav" aria-label="Navegação principal">
+        <button
+          type="button"
+          class="nav-link nav-link--trigger"
+          id="productsTrigger"
+          aria-expanded="false"
+          aria-controls="megaMenuPanel"
+        >
+          <span>Produtos</span>
+          <svg class="nav-trigger-icon nav-trigger-icon--arrow" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M7 2.5V11.5M7 11.5L3.25 7.75M7 11.5L10.75 7.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="nav-trigger-icon nav-trigger-icon--close" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <a href="#linha-imobiliaria" class="nav-link">Imobiliária</a>
+        <a href="#linha-automotiva" class="nav-link">Automotiva</a>
+        <a href="#sobre" class="nav-link">Sobre nós</a>
+      </nav>
+
+      <!-- Right Actions: Cart + Primary Pill CTA -->
+      <div class="header-actions">
+        <button
+          type="button"
+          class="cart-btn"
+          id="cartTrigger"
+          aria-label="Abrir sacola de compras"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M6.5 8.5H17.5L18.8 19.2C18.9 20.1 18.2 21 17.3 21H6.7C5.8 21 5.1 20.1 5.2 19.2L6.5 8.5Z"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M9 8.5V6.5C9 4.84 10.34 3.5 12 3.5C13.66 3.5 15 4.84 15 6.5V8.5"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="cart-badge" id="cartBadge" data-empty="true">0</span>
+        </button>
+
+        <a
+          href="https://wa.me/message/C6Y3QMQRJ55UL1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-cta"
+        >
+          Fazer pedido
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuTrigger"
+          aria-label="Abrir menu de produtos"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         FLOATING GLASS MEGA MENU (Exact Print 2 Architecture)
+         ========================================================= -->
+    <div
+      class="megamenu-panel"
+      id="megaMenuPanel"
+      role="region"
+      aria-label="Catálogo de Produtos Império das Tintas"
+      aria-hidden="true"
+    >
+      <div class="megamenu-inner">
+        <!-- Left Sidebar -->
+        <aside class="megamenu-sidebar">
+          <div class="segment-toggle" role="tablist" aria-label="Linha de produtos">
+            <button
+              type="button"
+              class="segment-toggle__btn is-active"
+              role="tab"
+              aria-selected="true"
+              data-line="imobiliaria"
+            >
+              Imobiliária
+            </button>
+            <button
+              type="button"
+              class="segment-toggle__btn"
+              role="tab"
+              aria-selected="false"
+              data-line="automotiva"
+            >
+              Automotiva
+            </button>
+          </div>
+
+          <ul class="megamenu-categories" id="megaMenuCategories" role="list"></ul>
+
+          <a href="#produtos" class="megamenu-all-link" id="megaMenuAllLink">
+            <span>Ver todos os produtos</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2.5 7H11.5M11.5 7L7.75 3.25M11.5 7L7.75 10.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </aside>
+
+        <!-- Right Showcase: 4 Editorial Product Cards -->
+        <div class="megamenu-cards" id="megaMenuCards"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         1. HERO SECTION (2 Real Videos + Exact Print 1 Layout)
+         ========================================================= -->
+    <section class="hero" id="hero" aria-label="Destaque principal">
+      <div class="hero-media">
+        <video
+          class="hero-video is-active"
+          data-video-slide="0"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        >
+          <source src="./public/assets/hero-video.mp4" type="video/mp4" />
+        </video>
+
+        <video
+          class="hero-video"
+          data-video-slide="1"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        >
+          <source src="./public/assets/hero-video-2.mp4" type="video/mp4" />
+        </video>
+
+        <div class="hero-scrim hero-scrim--top" aria-hidden="true"></div>
+        <div class="hero-scrim hero-scrim--bottom" aria-hidden="true"></div>
+        <div class="hero-scrim hero-scrim--vignette" aria-hidden="true"></div>
+      </div>
+
+      <button
+        type="button"
+        class="hero-arrow hero-arrow--prev"
+        id="heroPrev"
+        aria-label="Vídeo anterior"
+      >
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="hero-arrow hero-arrow--next"
+        id="heroNext"
+        aria-label="Próximo vídeo"
+      >
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <div class="hero-content">
+        <div class="hero-grid">
+          <div class="hero-headline-wrap">
+            <h1 class="hero-headline" id="heroHeadline">
+              A cor que você imaginou.<br />
+              Na lata certa, pronta pra levar.
+            </h1>
+          </div>
+
+          <div class="hero-cta-block">
+            <p class="hero-subtitle" id="heroSubtitle">
+              Máquina pigmentadora na hora, grandes marcas em latas e galões e suporte técnico garantido em Manaus.
+            </p>
+            <div class="hero-buttons">
+              <a href="#produtos" class="btn-pill btn-pill--primary" id="heroPrimaryBtn">
+                <span>Explorar catálogo</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L8.8 3.8M13 8L8.8 12.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a
+                href="https://wa.me/message/C6Y3QMQRJ55UL1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-pill btn-pill--ghost"
+              >
+                Falar com a Império
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="Vídeos da Hero">
+          <button type="button" class="hero-dot is-active" data-slide="0" aria-label="Vídeo 1: Suvinil Rende e Cobre Muito" aria-selected="true"></button>
+          <button type="button" class="hero-dot" data-slide="1" aria-label="Vídeo 2: Especial de Natal Glasu!" aria-selected="false"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. LOGO MARQUEE (Seamless Infinite Partner Brands Strip)
+         ========================================================= -->
+    <section class="marquee-section" aria-label="Marcas parceiras da Império das Tintas">
+      <div class="container">
+        <p class="marquee-eyebrow">Grandes marcas à pronta entrega em Manaus</p>
+      </div>
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="logoMarqueeTrack">
+          <!-- Populated cleanly with 2 identical logo loops by scripts/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. PRODUCTS SHOWCASE (Exact Print 9 + Print 10 + Print 11)
+         - Separated into 3-column rows:
+           1) Linha Imobiliária (3 per step + "Ver mais")
+           2) Linha Automotiva (3-col row + "Ver mais" only if > 3)
+         - Hover reveals full-width "Adicionar à sacola" pill
+         - Click opens full Product Detail Modal (Print 11)
+         ========================================================= -->
+    <section class="products-section" id="produtos">
+      <div class="container">
+        <!-- Block 1: Linha Imobiliária -->
+        <div class="line-block" id="linha-imobiliaria">
+          <div class="line-header">
+            <h2 class="line-title">Linha Imobiliária.</h2>
+            <p class="line-desc">
+              Latas de 18L, galões de 3,6L e efeitos decorativos das melhores marcas,
+              com máquina pigmentadora na hora em Manaus.
+            </p>
+          </div>
+
+          <div class="product-grid-3" id="gridImobiliaria"></div>
+
+          <div class="line-more-wrap" id="moreImobiliariaWrap">
+            <button type="button" class="btn-ver-mais" id="btnMoreImobiliaria">
+              <span>Ver mais</span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Block 2: Linha Automotiva -->
+        <div class="line-block line-block--spaced" id="linha-automotiva">
+          <div class="line-header">
+            <h2 class="line-title">Linha Automotiva.</h2>
+            <p class="line-desc">
+              Vernizes PU de alto brilho, massas poliéster e bases preparadas na hora
+              para repintura automotiva de precisão.
+            </p>
+          </div>
+
+          <div class="product-grid-3" id="gridAutomotiva"></div>
+
+          <div class="line-more-wrap" id="moreAutomotivaWrap" hidden>
+            <button type="button" class="btn-ver-mais" id="btnMoreAutomotiva">
+              <span>Ver mais</span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3.5 ABOUT US / SOBRE A IMPÉRIO DAS TINTAS (Exact Print 4)
+         - Placed right after Linha Automotiva
+         - 3 Fanned Full-Bleed Rounded Photo Cards (photo IS the card)
+         - 3 Editorial Stat Columns + Centered Pill CTA
+         ========================================================= -->
+    <section class="about-section" id="sobre" aria-label="Sobre a Império das Tintas">
+      <div class="container">
+        <div class="about-header">
+          <span class="about-eyebrow">
+            <span class="about-eyebrow__dot" aria-hidden="true"></span>
+            SOBRE A IMPÉRIO
+          </span>
+
+          <h2 class="about-title">
+            Mais Que Tintas.<br />
+            Cor, Precisão <em>e Confiança.</em>
+          </h2>
+
+          <p class="about-subtitle">
+            Em Manaus, a Império das Tintas reúne as maiores marcas do mercado, máquina pigmentadora
+            na hora e uma equipe próxima, pronta para orientar cada detalhe da sua obra.
+          </p>
+        </div>
+
+        <!-- 3 Fanned Full-Bleed Rounded Photos (Desktop: Fan | Mobile: Horizontal Swipe Carousel) -->
+        <div class="about-fan" id="aboutFan">
+          <figure class="about-photo about-photo--left">
+            <img
+              src="./public/assets/about-1.jpg"
+              alt="Equipe Império das Tintas com galão Suvinil Rende e Cobre Muito em Manaus"
+              decoding="async"
+            />
+            <span class="about-photo__tag">
+              <span class="about-photo__dot" aria-hidden="true"></span>
+              GRANDES MARCAS
+            </span>
+          </figure>
+
+          <figure class="about-photo about-photo--center">
+            <img
+              src="./public/assets/about-2.jpg"
+              alt="Time e fundadores da Império das Tintas na loja física em Manaus"
+              decoding="async"
+            />
+            <span class="about-photo__tag">
+              <span class="about-photo__dot about-photo__dot--dark" aria-hidden="true"></span>
+              EQUIPE EM MANAUS
+            </span>
+          </figure>
+
+          <figure class="about-photo about-photo--right">
+            <img
+              src="./public/assets/about-3.jpg"
+              alt="Atendimento consultivo ajudando cliente a escolher cores no leque físico"
+              decoding="async"
+            />
+            <span class="about-photo__tag">
+              <span class="about-photo__dot about-photo__dot--amber" aria-hidden="true"></span>
+              ESCOLHA DE CORES
+            </span>
+          </figure>
+        </div>
+
+        <!-- Mobile-Only Swipe Dots Indicator -->
+        <div class="about-swipe-dots" id="aboutSwipeDots" aria-label="Deslize as fotos da equipe">
+          <button type="button" class="about-swipe-dot is-active" data-about-idx="0" aria-label="Foto 1"></button>
+          <button type="button" class="about-swipe-dot" data-about-idx="1" aria-label="Foto 2"></button>
+          <button type="button" class="about-swipe-dot" data-about-idx="2" aria-label="Foto 3"></button>
+        </div>
+
+        <!-- 3 Editorial Metrics / Highlights with Hairline Dividers -->
+        <div class="about-metrics">
+          <article class="about-metric">
+            <div class="about-metric__num">100<span>%</span></div>
+            <h3 class="about-metric__label">Pronta <em>Entrega</em></h3>
+            <p class="about-metric__desc">
+              Cliente pediu, a gente separa: latas de 18L, galões de 3,6L e linha automotiva sempre disponíveis.
+            </p>
+          </article>
+
+          <article class="about-metric">
+            <div class="about-metric__num">+2.000</div>
+            <h3 class="about-metric__label">Cores <em>Na Hora</em></h3>
+            <p class="about-metric__desc">
+              Máquina pigmentadora própria e consultoria com leque físico para entregar a cor exata que você imaginou.
+            </p>
+          </article>
+
+          <article class="about-metric">
+            <div class="about-metric__num">100<span>%</span></div>
+            <h3 class="about-metric__label">Suporte <em>Humano</em></h3>
+            <p class="about-metric__desc">
+              Atendimento próximo na Rua Formosa, 109 (Parque das Nações) ou pelo WhatsApp com orientação técnica real.
+            </p>
+          </article>
+        </div>
+
+        <!-- Centered Pill CTA with Circular Diagonal Arrow (Exact Print 4) -->
+        <div class="about-cta-wrap">
+          <a
+            href="https://wa.me/message/C6Y3QMQRJ55UL1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="about-cta-btn"
+          >
+            <span>Conhecer a Império</span>
+            <span class="about-cta-btn__icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+                <path d="M4 10L10 4M10 4H5.2M10 4V8.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. CINEMATIC SCROLL-SCRUBBED BENEFITS SECTION
+         - Sticky full-viewport dark amber studio video (Coral Rende Muito)
+         - Turns smoothly left <-> right on mouse scroll per benefit
+         - Editorial bottom-left title (italic serif accent) + right step rail
+         ========================================================= -->
+    <section
+      class="scroll-showcase"
+      id="beneficios"
+      aria-label="Benefícios Coral Rende Muito"
+    >
+      <div class="scroll-showcase__sticky">
+        <div class="scroll-showcase__media">
+          <video
+            class="scroll-showcase__video"
+            id="showcaseVideo"
+            muted
+            playsinline
+            preload="auto"
+          >
+            <source src="./public/assets/showcase-video.mp4" type="video/mp4" />
+          </video>
+          <div class="scroll-showcase__scrim-top" aria-hidden="true"></div>
+          <div class="scroll-showcase__scrim-bottom" aria-hidden="true"></div>
+          <div class="scroll-showcase__scrim-sides" aria-hidden="true"></div>
+        </div>
+
+        <div class="scroll-showcase__hud">
+          <!-- Bottom-Left Editorial Copy (Matches Reference Print) -->
+          <div class="scroll-showcase__copy" id="showcaseCopy">
+            <span class="scroll-showcase__eyebrow">CORAL RENDE MUITO · TINTA CONCENTRADA</span>
+            <h2 class="scroll-showcase__title" id="showcaseTitle">
+              Rendimento que<br />
+              vai muito <em>além.</em>
+            </h2>
+            <p class="scroll-showcase__desc" id="showcaseDesc">
+              Tecnologia concentrada que permite maior diluição em água, entregando mais metros quadrados pintados por galão.
+            </p>
+            <div class="scroll-showcase__cta-row">
+              <button type="button" class="btn-pill btn-pill--primary" id="showcaseAddBtn">
+                <span>Adicionar à sacola · R$ 129,90</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right-Middle Minimalist Vertical Timeline (Matches Reference Print) -->
+          <nav
+            class="scroll-showcase__rail"
+            id="showcaseRail"
+            aria-label="Benefícios do produto"
+          >
+            <!-- Populated by scripts/main.js -->
+          </nav>
+        </div>
+
+        <!-- Subtle scroll progress bar at bottom -->
+        <div class="scroll-showcase__progress-track" aria-hidden="true">
+          <div class="scroll-showcase__progress-fill" id="showcaseProgressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Pillars (Real Império das Tintas Manaus Differentials) -->
+    <section class="pillars-section" id="diferenciais">
+      <div class="container">
+        <div class="pillars-grid">
+          <article class="pillar-item">
+            <span class="pillar-num">01</span>
+            <h3>Máquina pigmentadora na hora</h3>
+            <p>Escolha a cor no leque e preparamos sua tinta na medida certa, com precisão e fidelidade de tonalidade.</p>
+          </article>
+          <article class="pillar-item">
+            <span class="pillar-num">02</span>
+            <h3>Cliente pediu, a gente separa</h3>
+            <p>Latas de 18L, galões de 3,6L, efeitos e linha automotiva das melhores marcas à pronta entrega em Manaus.</p>
+          </article>
+          <article class="pillar-item">
+            <span class="pillar-num">03</span>
+            <h3>Suporte técnico garantido</h3>
+            <p>Rua Formosa, Nº 109 – Parque das Nações, Manaus. Atendimento consultivo na loja ou direto pelo WhatsApp.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. STICKY CTA HERO (Iquine Decoratto) + SCROLL-REVEAL FOOTER
+         - Stage 1: Full-viewport Iquine image with buying phrase & "Fale conosco" WhatsApp CTA
+         - Stage 2: As user scrolls further, the Floating White Footer Card glides smoothly UP OVER it
+         ========================================================= -->
+    <footer class="cta-footer-wrap" id="contato" aria-label="Chamada final e rodapé Império das Tintas">
+      <!-- Stage 1: Sticky Full-Viewport CTA Hero -->
+      <div class="cta-sticky-stage">
+        <img
+          src="./public/assets/cta-iquine-hero.jpg?v=3"
+          alt="Iquine Decoratto Mármore — Acabamento premium na Império das Tintas"
+          class="cta-footer-bg-img"
+        />
+        <div class="cta-stage__scrim" aria-hidden="true"></div>
+
+        <div class="container cta-stage__inner" id="ctaStageContent">
+          <div class="cta-stage__copy">
+            <span class="cta-stage__eyebrow">IMPÉRIO DAS TINTAS · PRONTA ENTREGA EM MANAUS</span>
+            <h2 class="cta-stage__title">
+              Transforme seu espaço<br />
+              com acabamento <em>impecável.</em>
+            </h2>
+            <p class="cta-stage__desc">
+              Latas, galões, texturas premium e máquina pigmentadora na hora.<br />
+              Chame nossa equipe no WhatsApp e garanta a tinta certa hoje mesmo.
+            </p>
+            <div class="cta-stage__actions">
+              <a
+                href="https://wa.me/message/C6Y3QMQRJ55UL1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-pill btn-pill--primary cta-whatsapp-btn"
+              >
+                <span>Fale conosco</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L8.8 3.8M13 8L8.8 12.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 2: Floating White Rounded Footer Card gliding smoothly over the sticky Iquine CTA -->
+      <div class="cta-footer-overlay" id="ctaFooterOverlay">
+        <div class="container cta-footer-container">
+          <div class="footer-card">
+          <!-- Left Column: Editorial Headline + Dual Pill CTA + 2 Link Columns + Copyright -->
+          <div class="footer-col footer-col--left">
+            <div class="footer-cta-head">
+              <h2 class="footer-headline">
+                Cores sob medida.<br />
+                Pronta entrega em Manaus.
+              </h2>
+
+              <div class="footer-cta-group">
+                <a
+                  href="https://wa.me/message/C6Y3QMQRJ55UL1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer-cta-pill"
+                >
+                  Fazer pedido
+                </a>
+                <a
+                  href="https://wa.me/message/C6Y3QMQRJ55UL1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer-cta-circle"
+                  aria-label="Ir para o WhatsApp da Império das Tintas"
+                >
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="footer-links-pair">
+              <div class="footer-link-col">
+                <span class="footer-col-label">PRODUTOS</span>
+                <ul>
+                  <li><a href="#produtos">Todos os produtos</a></li>
+                  <li><a href="#linha-imobiliaria">Linha Imobiliária</a></li>
+                  <li><a href="#linha-automotiva">Linha Automotiva</a></li>
+                  <li><a href="#beneficios">Benefícios Coral</a></li>
+                </ul>
+              </div>
+              <div class="footer-link-col">
+                <span class="footer-col-label">IMPÉRIO</span>
+                <ul>
+                  <li><a href="#sobre">Sobre nós</a></li>
+                  <li><a href="#diferenciais">Máquina de cores</a></li>
+                  <li><a href="#hero">Destaques</a></li>
+                  <li>
+                    <a
+                      href="https://www.instagram.com/_imperiodastintas_/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >Instagram</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="footer-legal-note">
+              <p>© 2026 Império das Tintas · Manaus – AM</p>
+              <p>Tintas imobiliárias, automotivas e sistema tintométrico na hora.</p>
+            </div>
+          </div>
+
+          <!-- Center Column: Pouring Golden Paint Bucket (Top-to-Bottom, Pure White Blend) -->
+          <div class="footer-col footer-col--center" aria-hidden="true">
+            <img
+              src="./public/assets/footer-paint-pour.jpg"
+              alt="Balde de tinta dourada derramando de cima para baixo"
+              class="footer-pour-img"
+            />
+          </div>
+
+          <!-- Right Column: Bulleted Manaus Contact Details + 2 Link Columns -->
+          <div class="footer-col footer-col--right">
+            <ul class="footer-contact-list">
+              <li>
+                <a
+                  href="https://www.instagram.com/_imperiodastintas_/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >@_imperiodastintas_</a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/message/C6Y3QMQRJ55UL1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >WhatsApp (92) 98633-5993</a>
+              </li>
+              <li>Rua Formosa, Nº 109 – Parque das Nações, Manaus – AM</li>
+            </ul>
+
+            <div class="footer-links-pair">
+              <div class="footer-link-col">
+                <span class="footer-col-label">ATENDIMENTO</span>
+                <ul>
+                  <li>
+                    <a
+                      href="https://wa.me/message/C6Y3QMQRJ55UL1"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >Falar com a Império</a>
+                  </li>
+                  <li><a href="#produtos">Orçamento rápido</a></li>
+                  <li><a href="#diferenciais">Entregas em Manaus</a></li>
+                  <li><a href="#diferenciais">Retirada na loja</a></li>
+                </ul>
+              </div>
+              <div class="footer-link-col">
+                <span class="footer-col-label">INFORMAÇÕES</span>
+                <ul>
+                  <li><a href="#diferenciais">Suporte técnico</a></li>
+                  <li><a href="#diferenciais">Garantia de cor</a></li>
+                  <li><a href="#produtos">Catálogo físico</a></li>
+                  <li><a href="#hero">Voltar ao topo</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       4. PRODUCT DETAIL MODAL (Exact Print 11 Architecture)
+       ========================================================= -->
+  <div class="pdp-backdrop" id="pdpBackdrop" aria-hidden="true"></div>
+  <div
+    class="pdp-modal"
+    id="pdpModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pdpTitle"
+    aria-hidden="true"
+  >
+    <button type="button" class="pdp-close" id="pdpClose" aria-label="Fechar detalhes do produto">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <div class="pdp-layout" id="pdpContent">
+      <!-- Populated dynamically when clicking any product card -->
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5. SLIDE-OVER CART / SACOLA DRAWER
+       ========================================================= -->
+  <div class="cart-drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Sua sacola" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2>Sua Sacola</h2>
+      <button type="button" class="cart-drawer__close" id="cartClose" aria-label="Fechar sacola">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-drawer__body" id="cartItems">
+      <div class="cart-empty">
+        <p>Sua sacola está vazia.</p>
+        <span>Passe o mouse sobre qualquer produto e clique em <strong>Adicionar à sacola</strong>.</span>
+      </div>
+    </div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-summary-lines">
+        <div class="cart-total-row cart-total-row--muted">
+          <span>Itens na sacola</span>
+          <span id="cartItemCount">0 itens</span>
+        </div>
+        <div class="cart-total-row cart-total-row--total">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">R$ 0,00</strong>
+        </div>
+      </div>
+      <a
+        id="cartWhatsappBtn"
+        href="https://wa.me/message/C6Y3QMQRJ55UL1"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-pill btn-pill--dark cart-checkout-btn"
+      >
+        <span>Finalizar pedido no WhatsApp</span>
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8H13M13 8L8.8 3.8M13 8L8.8 12.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Subtle Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./scripts/main.js"></script>
+</body>
+</html>
